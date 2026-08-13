@@ -1,0 +1,6 @@
+name: query3d
+
+pred_head_type: depth
+freeze_backbone: false
+freeze_module: None
+intermediate_layer_idx: [4, 11, 17, 23]

@@ -1,0 +1,94 @@
+# @package _global_
+#
+# Evaluation config for the plain VGGT fine-tune baseline.
+#
+# Before running, set the dataset root in the matching config/dataset/*.yaml and
+# point checkpointing.from_pretrained at your trained checkpoint.
+
+defaults:
+  - /dataset@_group_.objaverse: objaverse
+  - override /model/encoder: query3d
+  - override /model/decoder: no_decoder
+  - override /loss: [depthgt, posegt]
+
+wandb:
+  name: test_config_objaverse_vggt_finetune
+  mode: offline
+  tags: [test, objaverse, vggt_finetune, backbone_only]
+
+mode: test
+seed: 111123
+
+dataset:
+  objaverse:
+    # Set the dataset root in the matching config/dataset/*.yaml,
+    # or uncomment and point this at your own copy.
+    # roots: [/path/to/dataset]
+    intr_augment: false
+    view_sampler:
+      batch_size: 1
+      num_context_views: 24
+      num_target_views: 4
+      eval_mode: true
+    input_height_range: [224, 448]
+
+data_loader:
+  train:
+    num_workers: 0
+    persistent_workers: false
+    batch_size: 1
+    seed: 1234
+  test:
+    num_workers: 0
+    persistent_workers: false
+    batch_size: 1
+    seed: 2345
+  val:
+    num_workers: 0
+    persistent_workers: false
+    batch_size: 1
+    seed: 3456
+
+checkpointing:
+  # Load the training result of train_config_objaverse_vggt_finetune.yaml here;
+  # no released checkpoint corresponds to this baseline.
+  from_pretrained: null
+
+test:
+  write_sdfs: false
+  write_feats3d: false
+  eval_sdfs: false
+  align_pose: false
+  poisson_reco_of_pcd: false
+  nvblox_enabled: true
+
+trainer:
+  num_nodes: 1
+  accumulate_grad_batches: 1
+  precision: bf16-mixed
+
+train:
+  pose_loss_alpha: 1.0
+  pose_loss_delta: 1.0
+  cxt_depth_weight: 0.0
+  weight_pose: 10.0
+  weight_depth: 1.0
+  weight_normal: 0.0
+  supervise_via_nvs: false
+  df_loss: false
+
+model:
+  encoder:
+    # Plain VGGT fine-tune baseline: only the backbone runs. The 3D query net, the
+    # voxel upsampler and all SDF decoding are skipped, so their settings are left
+    # at their defaults instead of being repeated here.
+    backbone_only: true
+    freeze_module: None
+    lora: true
+
+# train.df_loss controlls sdf losses
+loss:
+  depthgt:
+    type: mse
+  posegt:
+    type: l1

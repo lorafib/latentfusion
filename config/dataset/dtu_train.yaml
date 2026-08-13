@@ -1,0 +1,21 @@
+defaults:
+  - base_dataset
+  - view_sampler: arbitrary
+
+name: dtu_train
+roots: [/path/to/dtu/]
+
+
+# [min_height, max_height] in pixels, max_height is used for val/test, input_height_range[1] defines width, augmentaion can swap axis.
+input_height_range: [224, 448]
+original_image_shape: [512, 640]
+
+cameras_are_circular: false
+
+baseline_min: 1e-3
+baseline_max: 1e2
+max_fov: 100.0
+
+rescale_to_1cube: true
+make_baseline_1: false
+intr_augment: true

@@ -1,0 +1,10 @@
+[submodule "src/loss/earth_mover_dist"]
+	path = src/loss/earth_mover_dist
+	url = https://github.com/lorafib/PyTorchEMD.git
+[submodule "src/loss/chamfer"]
+	path = src/loss/chamfer
+	url = https://github.com/ThibaultGROUEIX/ChamferDistancePytorch.git
+[submodule "dep/nvblox"]
+	path = dep/nvblox
+	url = https://github.com/lorafib/nvblox.git
+	branch = fus3d/v0.0.10

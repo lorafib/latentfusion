@@ -1,0 +1,79 @@
+# Fus3D minimal runtime environment.
+# Target: Python 3.10 with a CUDA driver/toolkit >= 12.8.1.
+--index-url https://download.pytorch.org/whl/cu128
+--extra-index-url https://pypi.org/simple
+--find-links https://data.pyg.org/whl/torch-2.7.0+cu128.html
+
+# Install/build helpers.
+setuptools
+wheel
+ninja
+packaging
+
+# CUDA/PyTorch stack.
+torch==2.7.1
+torchvision
+xformers
+
+# Numeric, image, and 3D IO/runtime dependencies.
+numpy==1.26.4
+scipy
+opencv-python
+Pillow
+scikit-image
+scikit-video
+matplotlib
+imageio
+open3d
+# Offscreen EGL rendering (src/visualization/renderer_offscreen.py,
+# used by the test_step renderings in src/model/model_wrapper.py). PyOpenGL is
+# pinned to 3.1.0 because that is what pyrender 0.1.45 declares (`PyOpenGL~=3.1.0`)
+# and what its EGL platform code is written against; newer PyOpenGL is a common
+# source of EGL breakage. Replaces the former scikit-robot-pyrender fork.
+# Rendering needs a GPU node, and the conda `libglvnd`/`libopengl` packages must
+# be force-removed from the env so GL resolves to /usr/lib64 - see
+# requirements_pyrender.txt for the full story.
+pyrender==0.1.45
+PyOpenGL==3.1.0
+rtree
+trimesh
+pyglet
+freetype-py
+embreex
+pysdf
+onnxruntime
+
+# Training/config/model utilities.
+lightning
+hydra-core
+omegaconf
+dacite
+jaxtyping
+beartype
+einops
+tqdm
+colorama
+tabulate
+pydantic
+PyYAML
+wandb
+timm
+lpips
+e3nn
+plyfile
+colorspacious
+huggingface-hub
+safetensors
+peft
+
+# Evaluation/report outputs used by the current test harness.
+pandas
+xarray
+XlsxWriter
+openpyxl
+
+# Objaverse dataset generation (dataset_toolkits/). Only needed to (re)build the
+# renders; not imported by the training/eval runtime.
+easydict
+objaverse
+pyraymesh==0.2.6

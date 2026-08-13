@@ -1,0 +1,96 @@
+# @package _global_
+
+defaults:
+  - /dataset@_group_.objaverse: objaverse
+  - override /model/encoder: query3d
+  - override /model/decoder: decoder_volsdf
+  - override /loss: [mse, posegt] # ablate: opacity loss
+
+wandb:
+  name: test_coord3d_query
+  mode: offline
+  tags: [query3d_coordbased, 448x448]
+
+dataset:
+  objaverse:
+    # jitter_bbox: true
+    input_height_range: [224, 448]
+    view_sampler:
+
+      batch_size: 3
+      num_context_views: 6
+       # keep the same as num_context_views
+      num_target_views: 6
+
+    intr_augment: true
+
+optimizer:
+  lr: 2e-5
+  warm_up_steps: 200 #1000
+  backbone_lr_multiplier: 0.1
+
+data_loader:
+  train:
+    batch_size: 1 # Ignored, use view_sampler.batch_size instead
+
+trainer:
+  max_steps: 40000
+  val_check_interval: 300
+  num_nodes: 1
+  accumulate_grad_batches: 1
+  precision: bf16-mixed
+
+checkpointing:
+  every_n_train_steps: 500
+  save_weights_only: false
+  save_top_k: 1
+
+  # Load the training result of train_config_objaverse_color_stage1.yaml here;
+  # no released checkpoint corresponds to this stage.
+  from_pretrained: null
+
+train:
+  pose_loss_alpha: 1.0
+  pose_loss_delta: 1.0
+  cxt_depth_weight: 0.0
+  weight_pose: 10.0
+  weight_depth: 1.0
+  weight_normal: 0.0
+  supervise_via_nvs: false
+  df_loss: true
+  df_loss_from: "mesh_gt"
+  df_loss_eikonal_weight: 0.001
+  df_loss_eikonal_dist2surf_threshold_vox: 0.0
+  df_loss_curvature_reco_weight: 1.0
+  surface_loss: "mesh_gt"
+  surface_loss_weight: 2.0
+
+test:
+  write_sdfs: true
+
+model:
+  encoder:
+    tdf_query_grid_resolution: 24
+    num_attrib_3d_features: 1 #(sdf only)
+    use_conv_upsample: true
+    use_conv_color_upsample: true
+    decode_to: "sdf_only"
+    out_voxel_upsample: 4
+    # tdf_query_grid_resolution * out_voxel_upsample = 96
+
+    freeze_module: None
+    lora: true
+    lora_all_blocks: false
+  decoder:
+    inv_s: 200.0
+    progress: 0.95
+    # num_attrib_3d_features is 1 here, so there is no colour head and the render is
+    # position_to_rgb of the voxel centres. Deliberate for this debug config.
+    allow_positional_debug_color: true
+
+# train.df_loss controlls sdf losses
+loss:
+  mse:
+    weight: 0.1
+  posegt:
+    type: l1

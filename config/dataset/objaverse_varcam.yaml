@@ -1,0 +1,20 @@
+defaults:
+  - base_dataset
+  - view_sampler: arbitrary
+
+name: objaverse_varcam
+roots: [/path/to/trellis_objaverse/renders_varcam/]
+
+# [min_height, max_height] in pixels, max_height is used for val/test, input_height_range[1] defines width, augmentaion can swap axis.
+input_height_range: [224, 448]
+original_image_shape: [512, 512]
+cameras_are_circular: false
+
+baseline_min: 1e-3
+baseline_max: 1e2
+max_fov: 100.0
+
+rescale_to_1cube: false
+make_baseline_1: false
+intr_augment: true
+jitter_bbox: false

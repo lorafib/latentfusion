@@ -1,0 +1,160 @@
+{
+    "plot_list": [
+        [
+            {
+                "name": "ff3d 0 (GT: SDF from mesh)",
+                "ckpt": "splat3d_query3d_test25_loss_df_from_gt_meshes_less_regularizers_000",
+                "sheet name": "3_sdf_from_mesh_gt_VS_sdf_pred",
+                "gt from": "sdf from mesh",
+                "isoval in vox": 0
+            },
+            {
+                "name": "ff3d 1 (GT: TSDF from depth)",
+                "ckpt": "splat3d_query3d_test25_loss_df_from_gt_depth_invalids_to_inf_000",
+                "sheet name": "3_sdf_from_mesh_gt_VS_sdf_pred",
+                "gt from": "sdf from mesh",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from GT Depth+Cams",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "1_sdf_from_mesh_gt_VS_sdf_from_",
+                "gt from": "sdf from mesh",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from VGGTft Depth+Cams",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "0_sdf_from_mesh_gt_VS_sdf_from_",
+                "gt from": "sdf from mesh",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from VGGT Depth+Cams",
+                "ckpt": "VGGT",
+                "sheet name": "0_sdf_from_mesh_gt_VS_sdf_from_",
+                "gt from": "sdf from mesh",
+                "isoval in vox": -10
+            }
+        ],
+        [ 
+            {
+                "name": "ff3d 0 (GT: SDF from mesh)",
+                "ckpt": "splat3d_query3d_test25_loss_df_from_gt_meshes_less_regularizers_000",
+                "sheet name": "8_pts_0_sampled_from_mesh_gt_VS",
+                "gt from": "sampled",
+                "isoval in vox": 0
+            },
+            {
+                "name": "ff3d 1 (GT: TSDF from depth)",
+                "ckpt": "splat3d_query3d_test25_loss_df_from_gt_depth_invalids_to_inf_000",
+                "sheet name": "8_pts_0_sampled_from_mesh_gt_VS",
+                "gt from": "sampled",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from GT Depth+Cams",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "11_pts_0_sampled_from_mesh_gt_V",
+                "gt from": "sampled",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from VGGTft Depth+Cams",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "5_pts_0_sampled_from_mesh_gt_VS",
+                "gt from": "sampled",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from VGGT Depth+Cams",
+                "ckpt": "VGGT",
+                "sheet name": "5_pts_0_sampled_from_mesh_gt_VS",
+                "gt from": "sampled",
+                "isoval in vox": -10
+            },
+            {
+                "name": "PCD: sampled from mesh surface vs PCD: Mesh --> SDF --> MC ",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "4_pts_0_sampled_from_mesh_gt_VS",
+                "gt from": "sampled",
+                "isoval in vox": 0
+            }
+        ],
+        [
+            {
+                "name": "ff3d 0 (GT: SDF from mesh)",
+                "ckpt": "splat3d_query3d_test25_loss_df_from_gt_meshes_less_regularizers_000",
+                "sheet name": "9_pts_0_mc_from_mesh_gt_VS_pts_",
+                "gt from": "mc",
+                "isoval in vox": 0
+            },
+            {
+                "name": "ff3d 1 (GT: TSDF from depth)",
+                "ckpt": "splat3d_query3d_test25_loss_df_from_gt_depth_invalids_to_inf_000",
+                "sheet name": "9_pts_0_mc_from_mesh_gt_VS_pts_",
+                "gt from": "mc",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from GT Depth+Cams",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "12_pts_0_mc_from_mesh_gt_VS_pts",
+                "gt from": "mc",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from VGGTft Depth+Cams",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "6_pts_0_mc_from_mesh_gt_VS_pts_",
+                "gt from": "mc",
+                "isoval in vox": 0
+            },
+            {
+                "name": "TSDF from VGGT Depth+Cams",
+                "ckpt": "VGGT",
+                "sheet name": "6_pts_0_mc_from_mesh_gt_VS_pts_",
+                "gt from": "mc",
+                "isoval in vox": -10
+            }
+        ],
+        [
+            {
+                "name": "ff3d 0 (GT: SDF from mesh)",
+                "ckpt": "splat3d_query3d_test25_loss_df_from_gt_meshes_less_regularizers_000",
+                "sheet name": "10_pts_1_mc_from_mesh_gt_VS_pts",
+                "gt from": "mc",
+                "isoval in vox": 1
+            },
+            {
+                "name": "ff3d 1 (GT: TSDF from depth)",
+                "ckpt": "splat3d_query3d_test25_loss_df_from_gt_depth_invalids_to_inf_000",
+                "sheet name": "10_pts_1_mc_from_mesh_gt_VS_pts",
+                "gt from": "mc",
+                "isoval in vox": 1
+            },
+            {
+                "name": "TSDF from GT Depth+Cams",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "13_pts_1_mc_from_mesh_gt_VS_pts",
+                "gt from": "mc",
+                "isoval in vox": 1
+            },
+            {
+                "name": "TSDF from VGGTft Depth+Cams",
+                "ckpt": "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000",
+                "sheet name": "7_pts_1_mc_from_mesh_gt_VS_pts_",
+                "gt from": "mc",
+                "isoval in vox": 1
+            },
+            {
+                "name": "TSDF from VGGT Depth+Cams",
+                "ckpt": "VGGT",
+                "sheet name": "7_pts_1_mc_from_mesh_gt_VS_pts_",
+                "gt from": "mc",
+                "isoval in vox": -10
+            }
+        ]
+    ]
+}
+

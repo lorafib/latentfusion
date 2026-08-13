@@ -1,0 +1,54 @@
+{
+    "run_glob": "*",
+    "scenes": {
+    "Objaverse_0b5c5f4ea0723832820226d4e0c2be1bb88f597f11b13508cce124e45bc1bbe1": [0, 2],
+    "Objaverse_09c0a8378a2d37b17abdd385d1aeb870776ca808f41698507acf71524266e568":[0],
+    "Objaverse_193e54f0a6ff0cd54ee7bb1d3acefdd4f48fb20adbd30654bfd690eed053211c": [0],
+    "Objaverse_0b89f17b5ef9fef01e4f2bb17c2ccb1235aca531da986cf32c1e08db28efb944": [0],
+    "Objaverse_0fd6c6a91934182c43256e56ff6f4d2fefac2b238bac15b72c0b35941a04f413": [0],
+    "Objaverse_0c4f0ca2aed3e8f6aeded5781604094468038b5496b7a6a956c3bd0992073699":[0],
+    "Objaverse_03a6da73c1c64e3e4f13faaffa5fe0a5890ee7b3364658c9c2895726e6904804":[0],
+    "Objaverse_069afc69c2b3e0faccb8ef9c9879b0b8484cf460d5c3a64cc55c9ce08140b2b7": [0,1],
+    "Objaverse_094d44a09dcc209fe5d9c16cd8f5e792b2c402657cbcbdc6d0d5e6156e580838": [0],
+    "Objaverse_17b518983cb5cdaa180ae8fc85d999320beb127097cd489470b7d8bd8401f717":[0],
+    "Objaverse_15b777ebf653d9f0ea7a69345fa99a0f7e4cead7a7a2e72dc89a2a78c1fd49e4":[0,1,2],
+    "Objaverse_151ec56e8805b1e272a8105939298f63f08586f5b129168de2bfc1e2d64ffef2":[0],
+    "Objaverse_061d41c67c907928bd538e1769f165f4d8c9c49f64de1b4e78ae4eb97001cff4":[0]
+
+  },
+  "ckpt_to_patterns": {
+    "splat3d_query3d_test29_sdf_64_samplesurfloss_nodepthloss2_000": [
+        "_pred",
+        "_from_mesh_gt",
+        "_from_depthmap_gt_ctxt_only"
+    ],
+    "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000": [
+        "_from_depthmap_gt_ctxt_only",
+        "_from_depthmap_vggtbb_ctxt_only",
+        "_poisson_vggtbb"
+    ],
+    "VGGT": [
+      "_from_depthmap_vggtbb_ctxt_only",
+      "_poisson_vggtbb"
+    ]
+  },
+  "captions": {
+        "splat3d_query3d_test29_sdf_64_samplesurfloss_nodepthloss2_000||_from_mesh_gt": "SDF from GT (Mesh)",
+        "splat3d_query3d_test29_sdf_64_samplesurfloss_nodepthloss2_000||_pred": "Fus3D",
+        "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000||_from_depthmap_vggtbb_ctxt_only": "VGGTft+TSDF",
+        "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000||_poisson_vggtbb": "VGGTft+Poisson",
+        "VGGT||_from_depthmap_vggtbb_ctxt_only": "VGGT+TSDF",
+        "VGGT||_poisson_vggtbb": "VGGT+Poisson"
+  },
+  "ctxt_views": [2,24],
+  "render": {
+    "resolution": [1024, 1024],
+    "framerate": 24,
+    "num_frames": 120,
+    "fx": 1000.0,
+    "fy": 1000.0,
+    "radius": 2,
+    "orbit_height": 1.0,
+    "target": [0.0, 0.0, 2.0]
+  }
+}

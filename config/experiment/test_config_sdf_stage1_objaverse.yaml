@@ -1,0 +1,100 @@
+# @package _global_
+#
+# Evaluation config for the released sdf_stage1_objaverse checkpoint.
+#
+# Before running, set the dataset root in the matching config/dataset/*.yaml and
+# place the checkpoint in checkpoints/ (see checkpoints/note.txt).
+
+defaults:
+  - /dataset@_group_.objaverse: objaverse
+  - override /model/encoder: query3d
+  - override /model/decoder: no_decoder
+  - override /loss: [depthgt, posegt] # ablate: opacity loss
+
+
+wandb:
+  name: test_config_sdf_stage1_objaverse
+  mode: offline
+  tags: [test, objaverse, sdf, stage1]
+
+mode: test
+seed: 111123
+
+dataset:
+  objaverse:
+    # Set the dataset root in the matching config/dataset/*.yaml,
+    # or uncomment and point this at your own copy.
+    # roots: [/path/to/dataset]
+    intr_augment: false
+    view_sampler:
+      batch_size: 1
+      num_context_views: 24
+      num_target_views: 4
+      eval_mode: true
+    input_height_range: [224, 448]
+
+data_loader:
+  train:
+    num_workers: 0
+    persistent_workers: false
+    batch_size: 1
+    seed: 1234
+  test:
+    num_workers: 0
+    persistent_workers: false
+    batch_size: 1
+    seed: 2345
+  val:
+    num_workers: 0
+    persistent_workers: false
+    batch_size: 1
+    seed: 3456
+
+checkpointing:
+  from_pretrained: checkpoints/sdf_stage1_objaverse.ckpt
+
+test:
+  write_sdfs: true
+  write_feats3d: false
+  eval_sdfs: true
+  align_pose: false
+  poisson_reco_of_pcd: false
+  nvblox_enabled: true
+
+trainer:
+  num_nodes: 1
+  accumulate_grad_batches: 1
+  precision: bf16-mixed
+
+train:
+  pose_loss_alpha: 1.0
+  pose_loss_delta: 1.0
+  cxt_depth_weight: 0.0
+  weight_pose: 10.0
+  weight_depth: 1.0
+  weight_normal: 0.0
+  supervise_via_nvs: false
+  df_loss: true
+  df_loss_from: "mesh_gt"
+  df_loss_eikonal_weight: 1.0 # we use eik during test, not train!! to get the eik loss visualization.
+  df_loss_eikonal_dist2surf_threshold_vox: 0.0
+  df_loss_curvature_smooth_weight: 0.00
+  df_loss_curvature_reco_weight: 0.0
+  surface_loss: "none"
+  # df_loss_curvature_of_abs_weight: 1.0
+
+model:
+  encoder:
+    tdf_query_grid_resolution: 16
+    num_attrib_3d_features: 1 #(sdf only)
+    use_conv_upsample: false
+    decode_to: "sdf_only"
+    out_voxel_upsample: 1
+    # tdf_query_grid_resolution * out_voxel_upsample = 16
+
+    freeze_module: None
+    lora: true
+
+loss:
+  posegt:
+    type: l1

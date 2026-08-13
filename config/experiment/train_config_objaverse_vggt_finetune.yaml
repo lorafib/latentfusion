@@ -1,0 +1,75 @@
+# @package _global_
+
+defaults:
+  - /dataset@_group_.objaverse: objaverse
+  - override /model/encoder: query3d
+  - override /model/decoder: no_decoder
+  - override /loss: [depthgt, posegt]
+
+wandb:
+  name: vggt_finetune
+  mode: offline
+  tags: [vggt_finetune, backbone_only, 448x448]
+
+dataset:
+  objaverse:
+    input_height_range: [224, 448]
+    intr_augment: true
+    view_sampler:
+
+      batch_size: 6
+      num_context_views: 10
+      max_img_per_gpu: 10
+      num_target_views: 2
+
+optimizer:
+  lr: 1e-4
+  warm_up_steps: 1000
+  backbone_lr_multiplier: 0.1
+
+data_loader:
+  train:
+    batch_size: 1 # Ignored, use view_sampler.batch_size instead
+
+trainer:
+  max_steps: 30000
+  val_check_interval: 250
+  num_nodes: 1
+  accumulate_grad_batches: 1
+  precision: bf16-mixed
+
+checkpointing:
+  every_n_train_steps: 500
+  save_weights_only: false
+  save_top_k: 1
+  # The baseline fine-tunes the pretrained VGGT backbone, so nothing is loaded here.
+  from_pretrained: null
+
+train:
+  pose_loss_alpha: 1.0
+  pose_loss_delta: 1.0
+  cxt_depth_weight: 0.0
+  weight_pose: 10.0
+  weight_depth: 1.0
+  weight_normal: 0.0
+  supervise_via_nvs: false
+  df_loss: false
+ 
+test:
+  write_sdfs: false
+
+model:
+  encoder:
+    # Plain VGGT fine-tune baseline: only the backbone runs. The 3D query net, the
+    # voxel upsampler and all SDF decoding are skipped, so their settings are left
+    # at their defaults instead of being repeated here.
+    backbone_only: true
+    freeze_module: None
+    lora: true
+
+# train.df_loss* controlls sdf losses
+loss:
+  depthgt:
+    type: mse
+  posegt:
+    type: l1

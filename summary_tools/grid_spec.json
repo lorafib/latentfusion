@@ -1,0 +1,68 @@
+{
+  "run_glob": "*",
+  "scenes": {
+    "Objaverse_0022ac9d6d20e0fc6ab161298de94f7efa8480cf25be5abdb9d9f31ef0318315": [0, 1, 2],
+    "Objaverse_0b5c5f4ea0723832820226d4e0c2be1bb88f597f11b13508cce124e45bc1bbe1": [0, 2],
+    "Objaverse_0a0586bd2a81717779526a96c1369a9a2b8f79c138c8e0f8359e60ad8ec5597c": [0],
+    "Objaverse_0fd6c6a91934182c43256e56ff6f4d2fefac2b238bac15b72c0b35941a04f413": [0],
+    "Objaverse_02c00b3d986ba597fa694551ad224bb8e9d934a79e396c96e8abf1e039debef0": [0, 1],
+    "Objaverse_07caf9f14775ed0a9c10cd1a30e1016f5ad2ed4451f19f480a28d7f2ccf6de7d": [0],
+    "Objaverse_08ae1ccf71e1a54378414966d3806b57cf69a293e2912762c440efd870d565ee": [0,1,2],
+    "Objaverse_11b0cf60927e53cb6b6e2006fb440e04061687cc31789d109893689ea4fa4d21": [0],
+    "Objaverse_12fb7f9a70a79dd91e803f42f40379df56f75b83aacc6eb0b3fdb3d3c125e89a": [0],
+    "Objaverse_14d603bf00abdf80118aed329ad90b28936a64412f99b09811b1fd8d90734f63": [0],
+    "Objaverse_094d44a09dcc209fe5d9c16cd8f5e792b2c402657cbcbdc6d0d5e6156e580838": [0],
+    "Objaverse_143e3bcc24d2342dcf977b6425fed9249bd47f684aeaae8498b6e629ce8ef7cf": [0],
+    "Objaverse_193e54f0a6ff0cd54ee7bb1d3acefdd4f48fb20adbd30654bfd690eed053211c": [0],
+    "Objaverse_0b89f17b5ef9fef01e4f2bb17c2ccb1235aca531da986cf32c1e08db28efb944": [0],
+    "Objaverse_004b8db3eaae37f9bc2b08ab0711f60d1dcaffc93c58290da6c0fe9ef62d6f5d": [0],
+    "Objaverse_03c99e8925288e19ae05d76932e887da551fca84c47950ba3059108fb8f30a6f": [0],
+    "Objaverse_14f5ea232bfc84e81904acf0b099fe60880818f2175f4cee6f2b0d4b7560f62c": [0],
+    "Objaverse_17dddbf610404b9b6f25e9aec9e465ef2de82ac7d8445cfe548635d8b021b400": [0],
+    "Objaverse_03088d047b960b280cf3ef6cbdb2ed1f9a9a919e1234a3ef97154b4f2bbe66b1": [0],
+    "Objaverse_069afc69c2b3e0faccb8ef9c9879b0b8484cf460d5c3a64cc55c9ce08140b2b7": [0,1]
+  },
+  "ckpt_to_patterns": {
+    "splat3d_query3d_test25_loss_df_from_gt_meshes_less_regularizers_000": [
+        "_mc_from_mesh_gt",
+        "_pred",
+        "_from_depthmap_gt_ctxt_only"
+      ],
+      "splat3d_query3d_test25_loss_df_from_gt_depth_invalids_to_inf_000": [
+        "_pred"
+      ],
+      "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000": [
+        "_from_depthmap_gt_ctxt_only",
+        "_from_depthmap_vggtbb_ctxt_only",
+        "_camvis_from_depthmap_vggtbb_ctxt_only"
+      ],
+      "VGGT": [
+      "_from_depthmap_vggtbb_ctxt_only",
+      "_camvis_from_depthmap_vggtbb_ctxt_only"
+    ]
+  },
+  "captions": {
+        "splat3d_query3d_test25_loss_df_from_gt_meshes_less_regularizers_000||_mc_from_mesh_gt": "MC Mesh GT",
+        "splat3d_query3d_test25_loss_df_from_gt_meshes_less_regularizers_000||_pred": "FF3D (GT: SDF from Mesh)",
+        "splat3d_query3d_test25_loss_df_from_gt_meshes_less_regularizers_000||_from_depthmap_gt_ctxt_only": "TSDF from GT Depth+Poses1",
+        "splat3d_query3d_test25_loss_df_from_gt_depth_invalids_to_inf_000||_pred": "FF3D (GT: TSDF from Depth)",
+        "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000||_from_depthmap_gt_ctxt_only": "TSDF from GT Depth+Poses2",
+        "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000||_from_depthmap_vggtbb_ctxt_only": "TSDF from VGGTft Depth+Poses",
+        "splat3d_query3d_test23_vggt_ft_objaverse_fixed_noscalarscaling_000||_camvis_from_depthmap_vggtbb_ctxt_only": "TSDF from VGGTft Depth+Poses",
+        "VGGT||_from_depthmap_vggtbb_ctxt_only": "TSDF from VGGT Depth+Poses",
+        "VGGT||_camvis_from_depthmap_vggtbb_ctxt_only": "TSDF from VGGT Depth+Poses"
+  },
+  "layout": {
+    "cell_w": 320,
+    "cell_h": 240,
+    "pad_x": 8,
+    "pad_y": 8,
+    "title_h": 40,
+    "caption_font_px": 18,
+    "title_font_px": 8,
+    "bg": "white",
+    "placeholder_stroke": "#999",
+    "text_color": "#111"
+  },
+  "ctxt_views": [1,2,8,24]
+}

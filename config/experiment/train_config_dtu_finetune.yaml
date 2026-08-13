@@ -1,0 +1,83 @@
+# @package _global_
+
+defaults:
+  - /dataset@_group_.dtu_train: dtu_train
+  - override /model/encoder: query3d
+  - override /model/decoder: no_decoder
+  - override /loss: [posegt] # ablate: opacity loss
+
+wandb:
+  name: test_coord3d_query
+  mode: offline
+  tags: [query3d_coordbased, 448x448]
+
+dataset:
+  dtu_train:
+    input_height_range: [224, 448]
+    view_sampler:
+
+      batch_size: 4
+      num_context_views: 8
+       # keep the same as num_context_views
+      num_target_views: 2
+
+    intr_augment: true
+
+optimizer:
+  lr: 5e-5
+  warm_up_steps: 1000
+  backbone_lr_multiplier: 0.1
+
+data_loader:
+  train:
+    batch_size: 1 # Ignored, use view_sampler.batch_size instead
+
+trainer:
+  max_steps: 2000
+  val_check_interval: 250
+  num_nodes: 1
+  accumulate_grad_batches: 1
+  precision: bf16-mixed
+
+checkpointing:
+  every_n_train_steps: 500
+  save_weights_only: false
+  save_top_k: 1
+  from_pretrained: checkpoints/sdf_only_final_objaverse.ckpt
+
+train:
+  pose_loss_alpha: 1.0
+  pose_loss_delta: 1.0
+  cxt_depth_weight: 0.0
+  weight_pose: 10.0
+  weight_depth: 1.0
+  weight_normal: 0.0
+  supervise_via_nvs: false
+  df_loss: true
+  df_loss_from: "depth_gt"
+  df_loss_eikonal_weight: 0.001
+  df_loss_eikonal_dist2surf_threshold_vox: 0.0
+  df_loss_curvature_smooth_weight: 0.000001
+  df_loss_curvature_reco_weight: 0.5 # now with l1
+  surface_loss: mesh_gt
+  surface_loss_weight: 2.0
+  df_fusion_resolution: 128
+
+test:
+  write_sdfs: true
+
+model:
+  encoder:
+    tdf_query_grid_resolution: 16
+    out_voxel_upsample: 4
+    # tdf_query_grid_resolution * out_voxel_upsample = 64
+    use_conv_upsample: true
+    decode_to: "sdf_only"
+
+    freeze_module: None
+    lora: true
+
+# train.df_loss controlls sdf losses
+loss:
+  posegt:
+    type: l1
